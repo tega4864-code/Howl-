@@ -31,6 +31,11 @@ export default function About() {
             <h2 className="display h3">Creators and affiliates</h2>
             <p>Make videos, mixes or streams? Earn commission and get gear early as a HOWL creator.</p>
           </div>
+          <div id="pack" className="about-card">
+            <h2 className="display h3">The Pack rewards</h2>
+            <p>Free shipping on every order, early access to drops, invites to HOWL shows and points on everything you buy.</p>
+            <a className="btn" href="#the-pack">Join free</a>
+          </div>
           <div id="press" className="about-card pink">
             <h2 className="display h3">Press</h2>
             <p>Product images, logos and launch details for editors and journalists.</p>

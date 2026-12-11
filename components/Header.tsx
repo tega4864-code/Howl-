@@ -59,6 +59,21 @@ export default function Header() {
   const openMenu = (i: number) => { if (closeTimer.current) clearTimeout(closeTimer.current); setMega(i); };
   const closeSoon = () => { closeTimer.current = setTimeout(() => setMega(null), 120); };
 
+  if (path.startsWith("/checkout")) {
+    return (
+      <header className="ck-header">
+        <div className="wrap ck-header-row">
+          <Link href="/" className="logo" aria-label="HOWL home"><LogoMark />HOWL</Link>
+          <span className="ck-secure">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            Secure checkout
+          </span>
+          <Link href="/collections/all" className="ck-back">Back to store</Link>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <>
       <div className="announce">Holiday drop is live: up to 40% off haptic bass. <Link href="/collections/sale">Shop the sale</Link></div>

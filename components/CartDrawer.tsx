@@ -3,13 +3,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "./CartProvider";
 import { CloseIcon } from "./Icons";
-import { getProduct, money } from "@/lib/products";
-
-const FREE_SHIP = 75;
+import { getProduct, money, products } from "@/lib/products";
+import { FREE_SHIP, hasKit } from "@/lib/pricing";
 
 export default function CartDrawer() {
-  const { lines, open, setOpen, setQty, subtotal, count, toast } = useCart();
-  const left = Math.max(0, FREE_SHIP - subtotal);
+  const { lines, open, setOpen, setQty, subtotal, count, toast, add } = useCart();
+  const kit = hasKit(lines);
+  const kitSave = kit ? Math.round(subtotal * 15) / 100 : 0;
+  const net = subtotal - kitSave;
+  const left = Math.max(0, FREE_SHIP - net);
+  const inBag = new Set(lines.map((l) => l.slug));
+  const upsell = products.filter((p) => !inBag.has(p.slug) && p.price < 70).sort((a, b) => a.price - b.price).slice(0, 2);
 
   return (
     <>
@@ -19,7 +23,7 @@ export default function CartDrawer() {
           <div className="scrim" onClick={() => setOpen(false)} />
           <aside className="drawer" role="dialog" aria-label="Your bag">
             <div className="drawer-head">
-              <h2 className="display">Your bag ({count})</h2>
+              <h2 className="display">Your bag <sup>{count}</sup></h2>
               <button className="icon-btn" aria-label="Close bag" onClick={() => setOpen(false)}><CloseIcon /></button>
             </div>
             {lines.length === 0 ? (
@@ -32,8 +36,8 @@ export default function CartDrawer() {
             ) : (
               <>
                 <div className="ship-meter">
-                  {left > 0 ? <>Add <b>{money(left)}</b> more for free shipping</> : <b>You’ve unlocked free shipping</b>}
-                  <div className="meter"><i style={{ width: `${Math.min(100, (subtotal / FREE_SHIP) * 100)}%` }} /></div>
+                  {left > 0 ? <>You’re <b>{money(left)}</b> away from free shipping</> : <b>Free shipping unlocked</b>}
+                  <div className="meter"><i style={{ width: `${Math.min(100, (net / FREE_SHIP) * 100)}%` }} /></div>
                 </div>
                 <div className="lines">
                   {lines.map((l) => {
@@ -47,22 +51,37 @@ export default function CartDrawer() {
                         <div>
                           <h4>{p.name}</h4>
                           <small>{l.color}</small>
-                          <div className="qty">
-                            <button aria-label="Decrease quantity" onClick={() => setQty(l.slug, l.color, l.qty - 1)}>−</button>
-                            <output aria-live="polite">{l.qty}</output>
-                            <button aria-label="Increase quantity" onClick={() => setQty(l.slug, l.color, l.qty + 1)}>+</button>
+                          <div className="line-ctrl">
+                            <div className="qty">
+                              <button aria-label="Decrease quantity" onClick={() => setQty(l.slug, l.color, l.qty - 1)}>−</button>
+                              <output aria-live="polite">{l.qty}</output>
+                              <button aria-label="Increase quantity" onClick={() => setQty(l.slug, l.color, l.qty + 1)}>+</button>
+                            </div>
+                            <button className="remove" onClick={() => setQty(l.slug, l.color, 0)}>Remove</button>
                           </div>
-                          <button className="remove" onClick={() => setQty(l.slug, l.color, 0)}>Remove</button>
                         </div>
                         <b>{money(p.price * l.qty)}</b>
                       </div>
                     );
                   })}
+                  {upsell.length > 0 && (
+                    <div className="upsell">
+                      <p>Goes well with your order</p>
+                      {upsell.map((u) => (
+                        <div className="upsell-row" key={u.slug}>
+                          <Image src={u.images[0]} alt="" width={96} height={96} sizes="48px" />
+                          <span><b>{u.name}</b><small>{money(u.price)}</small></span>
+                          <button className="btn btn-ghost btn-sm" onClick={() => add(u.slug, u.colors[0].name, 1, false)}>Add</button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="drawer-foot">
-                  <div className="subtotal"><span>Subtotal</span><span>{money(subtotal)}</span></div>
-                  <small>Taxes and shipping are calculated at checkout.</small>
-                  <Link href="/checkout" className="btn btn-block" onClick={() => setOpen(false)}>Check out</Link>
+                  {kit && <div className="kit-applied">Kit discount: 15% off <b>−{money(kitSave)}</b></div>}
+                  <div className="subtotal"><span>Subtotal</span><span>{money(net)}</span></div>
+                  <small>Shipping and taxes calculated at checkout.</small>
+                  <Link href="/checkout" className="btn btn-block btn-lg" onClick={() => setOpen(false)}>Check out securely</Link>
                 </div>
               </>
             )}

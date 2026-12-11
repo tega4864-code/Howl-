@@ -3,6 +3,7 @@ import "@fontsource/big-shoulders-display/700";
 import "@fontsource/big-shoulders-display/900";
 import "@fontsource-variable/instrument-sans";
 import "./globals.css";
+import "./upgrade.css";
 import { CartProvider } from "@/components/CartProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

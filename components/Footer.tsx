@@ -27,10 +27,10 @@ export default function Footer() {
           <div>
             <h4>Help</h4>
             <ul>
-              <li><Link href="/checkout">Order tracking</Link></li>
-              <li><Link href="/checkout">Shipping and returns</Link></li>
-              <li><Link href="/checkout">Warranty</Link></li>
-              <li><Link href="/checkout">Contact us</Link></li>
+              <li>Order tracking</li>
+              <li>Shipping and returns</li>
+              <li>Warranty</li>
+              <li>Contact us</li>
             </ul>
           </div>
           <div>
@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
         <div className="footer-word" aria-hidden="true">HOWL</div>
         <div className="legal">
-          <span>HOWL is a fictional brand, designed and built as a portfolio project. No real orders are taken.</span>
+          <span>HOWL is a fictional brand, designed and built as a portfolio project. Checkout is a simulation; no payments are taken.</span>
           <div><span>Privacy</span><span>Terms</span><span>Accessibility</span></div>
         </div>
       </div>

@@ -155,10 +155,31 @@ export default function Process() {
         </div>
       </section>
 
+      <section className="cs-step" id="checkout">
+        <div className="wrap">
+          <div className="cs-intro">
+            <div><span className="num">Step 6</span><h2 className="display h2">Checkout</h2></div>
+            <div>
+              <p>Version 2 adds a working checkout simulation, built to be fast: one page, three short steps, and an express option that finishes in a single tap. A live timer shows how long it took, and the confirmation page reports it.</p>
+              <p>Speed comes from removing decisions, not hiding them: address suggestions fill four fields at once, free shipping is pre-selected when you qualify, discounts apply automatically for kits, and errors appear inline next to the field that needs fixing.</p>
+            </div>
+          </div>
+          <div className="board" id="board-checkout">
+            <div className="cs-flow">
+              <div><b>1 tap</b><p>Express pay with saved address and card goes from bag to confirmed order.</p></div>
+              <div><b>3 steps</b><p>Details, delivery, payment on one page. Finished steps collapse into a one-line recap with Edit.</p></div>
+              <div><b>4 fields → 1</b><p>Picking an address suggestion fills street, city, state and ZIP together.</p></div>
+              <div><b>0 surprises</b><p>Order summary, shipping and tax stay visible and update live as you choose.</p></div>
+            </div>
+          </div>
+          <div className="notice" style={{ marginTop: 16 }}>Payment is simulated: the form only accepts the test card flow, nothing is charged and no data leaves the browser.</div>
+        </div>
+      </section>
+
       <section className="cs-step" id="build">
         <div className="wrap">
           <div className="cs-intro">
-            <div><span className="num">Step 6</span><h2 className="display h2">Build and ship</h2></div>
+            <div><span className="num">Step 7</span><h2 className="display h2">Build and ship</h2></div>
             <div>
               <p>Next.js App Router with TypeScript. Every collection and product page is statically generated from one product data file, so adding a product is one object, not a new page.</p>
               <p>The bag is a React context saved to localStorage. Images are self-hosted Unsplash photography served through next/image (AVIF/WebP, responsive sizes). Deployed on Vercel.</p>

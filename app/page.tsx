@@ -108,17 +108,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="pack" id="the-pack">
-        <div className="grain" aria-hidden="true" />
-        <div className="pack-inner">
-          <div>
-            <h2 className="display h2" style={{ color: "#fff", textShadow: ".045em .035em 0 var(--pink)" }}>Join The Pack</h2>
-            <p>A free HOWL account gets you more than order tracking. Members get code PACK15 at checkout.</p>
-            <ul><li>Free shipping on every order</li><li>Early access to drops</li><li>15% off your first order</li></ul>
-          </div>
-          <Link href="/#the-pack" className="btn btn-light">Create free account</Link>
-        </div>
-      </section>
     </>
   );
 }

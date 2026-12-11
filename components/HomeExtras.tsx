@@ -49,7 +49,7 @@ export function KitBuilder() {
   const save = Math.round(full * 0.15 * 100) / 100;
 
   return (
-    <section className="kit">
+    <section className="kit" id="kit">
       <div className="wrap">
         <div className="kit-head">
           <h2 className="display h2">Build your kit</h2>
